@@ -4,6 +4,8 @@ dotnet = "11"
 
 [env]
 ASPNETCORE_ENVIRONMENT = "Development"
+DOTNET_CLI_TELEMETRY_OPTOUT = "1"
+DOTNET_NOLOGO = "1"
 
 [tasks."db:up"]
 description = "Start Postgres"
