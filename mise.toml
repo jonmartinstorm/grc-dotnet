@@ -1,0 +1,25 @@
+[tools]
+dotnet = "10"
+"dotnet:dotnet-ef" = "10"
+
+[env]
+ASPNETCORE_ENVIRONMENT = "Development"
+
+[tasks."db:up"]
+description = "Start Postgres"
+run = "op run --env-file=.env.op -- docker compose up -d --wait"
+
+[tasks."db:down"]
+run = "docker compose down"
+
+[tasks."db:reset"]
+description = "Delete all data and start fresh"
+run = ["docker compose down -v", "mise run db:up"]
+
+[tasks."db:migrate"]
+depends = ["db:up"]
+run = "op run --env-file=.env.op -- dotnet ef database update --project src/MyApp"
+
+[tasks.dev]
+depends = ["db:up"]
+run = "op run --env-file=.env.op -- dotnet watch --project src/MyApp"
